@@ -3,26 +3,106 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
     <title>Trip planner</title>
   </head>
   <body>
     <div class="wrapper">
       <header class="header">
-        <div class="logo">
+        <div class="logo_block">
           <img src="img/logo.png" alt="Trip Planner Logo" class="logo__img" />
           <p class="logo__text">планировщик</p>
         </div>
         <nav class="nav">
           <ul class="nav__list">
-            <li class="nav__item"><a href="index.html">Ближайшая поездка</a></li>
+            <li class="nav__item active"><a href="index.html">Ближайшая поездка</a></li>
             <li class="nav__item"><a href="#">Все поездки</a></li>
           </ul>
         </nav>
-        <a href="#" class="btn btn--primary">Войти</a>
+        <button href="#" class="btn btn--primary">Войти</button>
       </header>
-      <main></main>
+      <main class="main">
+        <div class="main__intro">
+          <div>
+            <h1 class="main__title">Каждая поездка, одно путешествие</h1>
+            <p class="main__subtitle">
+              Добавляй свои маршруты и тайминги. Храните каждую часть пути вместе в одном месте.
+            </p>
+          </div>
+          <button href="#" class="btn btn--secondary">Добавить поездку</button>
+        </div>
+        <section class="main__add_trip">
+          <h2 class="add_trip__title">Добавить поездку</h2>
+          <section class="add_trip_form">
+            <div style="grid-area: 1 / 1 / 2 / 3; display: flex; flex-direction: column">
+              <label for="trip">Добавить в поездку</label>
+              <select name="trip" id="trip" class="select-dropdown">
+                <option value="trip1">Путешествие 1</option>
+                <option value="trip2">Путешествие 2</option>
+                <option value="trip3">Путешествие 3</option>
+              </select>
+            </div>
+            <div style="grid-area: 2 / 1 / 3 / 3; display: flex; flex-direction: column">
+              <label for="transport">Транспорт</label>
+              <select name="transport" id="transport" multiple class="select-multiple">
+                <option value="car" class="transport-option">
+                  <img src="img/icon_car.png" alt="Автомобиль" />
+                </option>
+                <option value="train" class="transport-option">
+                  <img src="img/icon_train.png" alt="Поезд" />
+                </option>
+                <option value="plane" class="transport-option">
+                  <img src="img/icon_plane.png" alt="Самолет" />
+                </option>
+                <option value="bus" class="transport-option">
+                  <img src="img/icon_bus.png" alt="Автобус" />
+                </option>
+              </select>
+            </div>
+            <div>
+              <label for="from_city">Из города</label>
+              <input
+                type="text"
+                name="from_city"
+                id="from_city"
+                placeholder="Введите город отправления"
+              />
+            </div>
+            <div>
+              <label for="to_city">В город</label>
+              <input
+                type="text"
+                name="to_city"
+                id="to_city"
+                placeholder="Введите город назначения"
+              />
+            </div>
+            <div>
+              <label for="date">Дата отправления</label> <input type="date" name="date" id="date" />
+            </div>
+            <div>
+              <label for="time">Время отправления</label>
+              <input type="time" name="time" id="time" />
+            </div>
+            <div>
+              <label for="arrival_date">Дата прибытия</label>
+              <input type="date" name="arrival_date" id="arrival_date" />
+            </div>
+            <div>
+              <label for="arrival_time">Время прибытия</label>
+              <input type="time" name="arrival_time" id="arrival_time" />
+            </div>
+          </section>
+          <a href="#" class="btn submit-btn">+ Добавить</a>
+        </section>
+      </main>
     </div>
   </body>
 </html>
