@@ -1,0 +1,52 @@
+body {
+  font-family: "Roboto", sans-serif;
+}
+
+.wrapper {
+  max-width: 1280px;
+  margin: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 23px;
+  color: #233d34;
+}
+
+.logo__img {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+.logo__text {
+  font-weight: 700;
+}
+
+.nav__list {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav__item * {
+  font-size: 18px;
+  color: #233d34;
+  text-decoration: none;
+}
+
+.btn {
+  padding: 8px 19px;
+  color: #233d34;
+  border-radius: 5px;
+  text-decoration: none;
+  border: 1px solid #233d34;
+}
