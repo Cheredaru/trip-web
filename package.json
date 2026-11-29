@@ -1,4 +1,7 @@
 {
+  "name": "my-project",
+  "version": "1.0.0",
+  "type": "module",
   "devDependencies": {
     "prettier": "^3.10.1"
   }

@@ -61,6 +61,7 @@ body {
   border: 1px solid #233d34;
   width: min-content;
   background-color: #fff;
+  cursor: pointer;
 }
 
 .header .btn {
@@ -72,6 +73,12 @@ body {
   padding: 25px 56px;
   color: #233d34;
   background-color: #fafbf8;
+}
+
+.main_section {
+  display: flex;
+  gap: 28px;
+  min-height: 600px;
 }
 
 .main__title {
@@ -130,10 +137,6 @@ body {
   grid-row-gap: 12px;
 }
 
-.add_trip_form > div {
-  min-width: 0;
-}
-
 .add_trip_form input,
 .add_trip_form select,
 .add_trip_form textarea {
@@ -178,49 +181,52 @@ body {
   cursor: pointer;
 }
 
-.select-multiple {
-  border: none;
-  overflow: hidden;
-  max-height: 70px;
+.add_trip_form .input-hidden {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.select-multiple:focus {
-  outline: none;
-}
-
-.select-multiple option {
+.transport-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 70px;
   height: 70px;
-  padding: 12px;
-  text-align: center;
-  display: inline-block;
-  cursor: pointer;
-  border: 1px solid #dee5de;
-  border-radius: 5px;
-  color: #69776f;
+  padding: 0;
   box-sizing: border-box;
-  background-size: 50px 50px;
-  margin-right: 30px;
+  border: 1px solid #dee5de;
+  border-radius: 8px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 40px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
 }
 
-.transport-option:first-child {
-  background: url(../img/icon_car.png) no-repeat center;
-  background-size: 50px 50px;
+.transport-option[for="car"] {
+  background-image: url(../img/icon_car.png);
+}
+.transport-option[for="train"] {
+  background-image: url(../img/icon_train.png);
+}
+.transport-option[for="plane"] {
+  background-image: url(../img/icon_plane.png);
+}
+.transport-option[for="bus"] {
+  background-image: url(../img/icon_bus.png);
 }
 
-.transport-option:nth-child(2) {
-  background: url(../img/icon_train.png) no-repeat center;
-  background-size: 50px 50px;
+.input-hidden:checked + .transport-option {
+  background-color: #edf4ec;
+  border-color: #235b45;
 }
 
-.transport-option:nth-child(3) {
-  background: url(../img/icon_plane.png) no-repeat center;
-  background-size: 50px 50px;
-}
-
-.transport-option:nth-child(4) {
-  background: url(../img/icon_bus.png) no-repeat center;
-  background-size: 50px 50px;
+.input-hidden:focus-visible + .transport-option {
+  outline: 2px solid #235b45;
+  outline-offset: 2px;
 }
 
 .submit-btn {
@@ -231,4 +237,112 @@ body {
   color: #fff;
   font-size: 13px;
   padding: 12px;
+}
+
+.current_trip {
+  padding: 20px 24px;
+  background-color: #fff;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+  box-sizing: border-box;
+  flex-grow: 1;
+  gap: 16px;
+}
+
+.current_trip-header {
+  display: flex;
+}
+
+.current_trip-image {
+  padding: 10px;
+  background-color: #e9f0e4;
+  border-radius: 10px;
+  margin-right: 12px;
+}
+
+.current_trip-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.current_trip-header span {
+  font-size: 12px;
+  color: #69776f;
+}
+
+.horizontal-line {
+  content: "";
+  width: 100%;
+  border-top: 1px solid #dee5de;
+}
+
+.current_trip-trips {
+  margin: 0;
+  list-style: none;
+  padding: 0;
+}
+
+.trip__single-trip {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  background-color: #fafbf8;
+  border-radius: 10px;
+  box-sizing: border-box;
+  font-size: 12px;
+  border: 1px solid #e6eae2;
+}
+
+.single-trip_number {
+  padding: 9px;
+  border-radius: 30px;
+  background-color: #e9f0e4;
+  text-align: center;
+  font-weight: 700;
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+}
+
+.single-trip__data {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.data__date {
+  color: #69776f;
+}
+
+.data__transport {
+  color: #235b45;
+  font-weight: 600;
+}
+
+.data__city-departure,
+.data__city-departure + span,
+.data__city-arrival {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.btn-full {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.form__error-message {
+  color: rgb(236, 84, 84);
+  font-size: 16px;
+  width: 100%;
+  text-align: center;
+  font-weight: 700;
+}
+
+.add_trip_form .form__error-border {
+  border: 1px solid rgb(236, 84, 84);
 }
