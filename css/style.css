@@ -1,5 +1,5 @@
 body {
-  font-family: "Inter", sans-serif;
+  font-family: Inter, sans-serif;
 }
 
 .wrapper {
@@ -16,7 +16,7 @@ body {
   position: relative;
 }
 
-.logo_block {
+.logo-block {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -24,25 +24,25 @@ body {
   color: #233d34;
 }
 
-.logo__img {
+.logo-img {
   width: 36px;
   height: 36px;
   display: block;
 }
 
-.logo__text {
+.logo-text {
   font-weight: 700;
   margin: 0;
 }
 
-.nav__list {
+.nav-list {
   display: flex;
   gap: 32px;
   list-style: none;
   padding: 0;
 }
 
-.nav__item * {
+.nav-item * {
   font-size: 18px;
   text-decoration: none;
   color: #6b7971;
@@ -75,39 +75,39 @@ body {
   background-color: #fafbf8;
 }
 
-.main_section {
+.main-section {
   display: flex;
   gap: 28px;
   min-height: 600px;
 }
 
-.main__title {
+.main-title {
   margin: 0;
   font-size: 30px;
   font-weight: 600;
   line-height: 1.4;
 }
 
-.main__subtitle {
+.main-subtitle {
   font-size: 14px;
   line-height: 1.4;
   margin-top: 7px;
 }
 
-.main__intro {
+.main-intro {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
 }
 
-.main__intro .btn {
+.main-intro .btn {
   width: max-content;
   font-weight: 700;
   color: #235b45;
 }
 
-.main__add_trip {
+.main-add-trip {
   padding: 20px 24px;
   background-color: #fff;
   border-radius: 20px;
@@ -118,13 +118,13 @@ body {
   box-sizing: border-box;
 }
 
-.add_trip__title {
+.add-trip-title {
   margin: 0;
   font-size: 19px;
   font-weight: 700;
 }
 
-.add_trip_form {
+.add-trip-form {
   margin: 0 auto;
   padding: 0;
   box-sizing: border-box;
@@ -133,13 +133,12 @@ body {
   max-width: 420px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(5, min-content);
-  grid-column-gap: 12px;
-  grid-row-gap: 12px;
+  gap: 12px;
 }
 
-.add_trip_form input,
-.add_trip_form select,
-.add_trip_form textarea {
+.add-trip-form input,
+.add-trip-form select,
+.add-trip-form textarea {
   width: 100%;
   box-sizing: border-box;
   min-width: 0;
@@ -147,20 +146,19 @@ body {
   font-size: 14px;
 }
 
-.add_trip_form input {
+.add-trip-form input {
   padding: 8px 11px;
   border-radius: 5px;
   border: 1px solid #dee5de;
 }
 
-.add_trip_form label {
+.add-trip-form label {
   font-size: 11px;
   line-height: 1.4;
 }
 
 .select-dropdown {
   appearance: none;
-  -webkit-appearance: none;
   font: inherit;
   color: #233d34;
   padding: 8px 0;
@@ -181,7 +179,7 @@ body {
   cursor: pointer;
 }
 
-.add_trip_form .input-hidden {
+.add-trip-form .input-hidden {
   position: absolute;
   opacity: 0;
   pointer-events: none;
@@ -207,16 +205,19 @@ body {
 }
 
 .transport-option[for="car"] {
-  background-image: url(../img/icon_car.png);
+  background-image: url("../img/icon_car.png");
 }
+
 .transport-option[for="train"] {
-  background-image: url(../img/icon_train.png);
+  background-image: url("../img/icon_train.png");
 }
+
 .transport-option[for="plane"] {
-  background-image: url(../img/icon_plane.png);
+  background-image: url("../img/icon_plane.png");
 }
+
 .transport-option[for="bus"] {
-  background-image: url(../img/icon_bus.png);
+  background-image: url("../img/icon_bus.png");
 }
 
 .input-hidden:checked + .transport-option {
@@ -239,7 +240,7 @@ body {
   padding: 12px;
 }
 
-.current_trip {
+.current-trip {
   padding: 20px 24px;
   background-color: #fff;
   border-radius: 20px;
@@ -251,24 +252,24 @@ body {
   gap: 16px;
 }
 
-.current_trip-header {
+.current-trip-header {
   display: flex;
 }
 
-.current_trip-image {
+.current-trip-image {
   padding: 10px;
   background-color: #e9f0e4;
   border-radius: 10px;
   margin-right: 12px;
 }
 
-.current_trip-title {
+.current-trip-title {
   margin: 0;
   font-size: 20px;
   font-weight: 700;
 }
 
-.current_trip-header span {
+.current-trip-header span {
   font-size: 12px;
   color: #69776f;
 }
@@ -279,13 +280,13 @@ body {
   border-top: 1px solid #dee5de;
 }
 
-.current_trip-trips {
+.current-trip-trips {
   margin: 0;
   list-style: none;
   padding: 0;
 }
 
-.trip__single-trip {
+.trip-single-trip {
   display: flex;
   gap: 14px;
   padding: 14px;
@@ -296,7 +297,7 @@ body {
   border: 1px solid #e6eae2;
 }
 
-.single-trip_number {
+.single-trip-number {
   padding: 9px;
   border-radius: 30px;
   background-color: #e9f0e4;
@@ -307,24 +308,24 @@ body {
   box-sizing: border-box;
 }
 
-.single-trip__data {
+.single-trip-data {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.data__date {
+.data-date {
   color: #69776f;
 }
 
-.data__transport {
+.data-transport {
   color: #235b45;
   font-weight: 600;
 }
 
-.data__city-departure,
-.data__city-departure + span,
-.data__city-arrival {
+.data-city-departure,
+.data-city-departure + span,
+.data-city-arrival {
   font-size: 16px;
   font-weight: 700;
 }
@@ -335,14 +336,14 @@ body {
   text-align: center;
 }
 
-.form__error-message {
-  color: rgb(236, 84, 84);
+.form-error-message {
+  color: rgb(236 84 84);
   font-size: 16px;
   width: 100%;
   text-align: center;
   font-weight: 700;
 }
 
-.add_trip_form .form__error-border {
-  border: 1px solid rgb(236, 84, 84);
+.add-trip-form .form-error-border {
+  border: 1px solid rgb(236 84 84);
 }

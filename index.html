@@ -16,32 +16,32 @@
   <body>
     <div class="wrapper">
       <header class="header">
-        <div class="logo_block">
-          <img src="img/logo.png" alt="Trip Planner Logo" class="logo__img" />
-          <p class="logo__text">планировщик</p>
+        <div class="logo-block">
+          <img src="img/logo.png" alt="Trip Planner Logo" class="logo-img" />
+          <p class="logo-text">планировщик</p>
         </div>
         <nav class="nav">
-          <ul class="nav__list">
-            <li class="nav__item active"><a href="index.html">Ближайшая поездка</a></li>
-            <li class="nav__item"><a href="#">Все поездки</a></li>
+          <ul class="nav-list">
+            <li class="nav-item active"><a href="index.html">Ближайшая поездка</a></li>
+            <li class="nav-item"><a href="#">Все поездки</a></li>
           </ul>
         </nav>
         <button href="#" class="btn btn--primary">Войти</button>
       </header>
       <main class="main">
-        <div class="main__intro">
+        <div class="main-intro">
           <div>
-            <h1 class="main__title">Каждая поездка, одно путешествие</h1>
-            <p class="main__subtitle">
+            <h1 class="main-title">Каждая поездка, одно путешествие</h1>
+            <p class="main-subtitle">
               Добавляй свои маршруты и тайминги. Храните каждую часть пути вместе в одном месте.
             </p>
           </div>
           <button href="#" class="btn btn--secondary">Добавить поездку</button>
         </div>
-        <div class="main_section">
-          <section class="main__add_trip">
-            <h2 class="add_trip__title">Добавить поездку</h2>
-            <form class="add_trip_form" novalidate>
+        <div class="main-section">
+          <section class="main-add-trip">
+            <h2 class="add-trip-title">Добавить поездку</h2>
+            <form class="add-trip-form" novalidate>
               <div style="grid-column: span 2 / span 2; display: flex; flex-direction: column">
                 <label for="tripId">Добавить в поездку</label>
                 <select name="tripId" id="tripId" class="select-dropdown">
@@ -121,20 +121,20 @@
               </button>
             </form>
 
-            <div class="form__error-message"></div>
+            <div class="form-error-message"></div>
           </section>
-          <section class="current_trip">
-            <div class="current_trip-header">
-              <img src="img/folder.png" width="22" height="22" class="current_trip-image" />
+          <section class="current-trip">
+            <div class="current-trip-header">
+              <img src="img/folder.png" width="22" height="22" class="current-trip-image" />
               <div style="display: block">
-                <h3 class="current_trip-title"></h3>
-                <span class="current_trip-dates">11-21 января</span>
+                <h3 class="current-trip-title"></h3>
+                <span class="current-trip-dates">11-21 января</span>
                 <span style="margin-left: 10px"> • </span>
-                <span style="margin-left: 10px" class="current_trip-count"> # trips</span>
+                <span style="margin-left: 10px" class="current-trip-count"> # trips</span>
               </div>
             </div>
             <div class="horizontal-line"></div>
-            <ul class="current_trip-trips"></ul>
+            <ul class="current-trip-trips"></ul>
           </section>
         </div>
       </main>

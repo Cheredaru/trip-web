@@ -9,11 +9,11 @@ export function validateTripForm(req_fields, err_block, formEl, data) {
     emptyFields.forEach((field) => {
       if (field === "transport") {
         formEl.querySelectorAll('[name="transport"]').forEach((radio) => {
-          radio.labels?.[0]?.classList.add("form__error-border");
+          radio.labels?.[0]?.classList.add("form-error-border");
         });
         return;
       }
-      formEl.querySelector(`[name="${field}"]`)?.classList.add("form__error-border");
+      formEl.querySelector(`[name="${field}"]`)?.classList.add("form-error-border");
     });
     return false;
   }

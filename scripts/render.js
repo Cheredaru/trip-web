@@ -15,24 +15,24 @@ function createSingleTripItem(trip, index = 0) {
 
 function createSingleTripCard(trip, index = 0) {
   const card = document.createElement("div");
-  card.className = "trip__single-trip";
+  card.className = "trip-single-trip";
   card.dataset.tripId = trip.tripId;
 
   //Номер поездки
   const numberEl = document.createElement("span");
-  numberEl.className = "single-trip_number";
+  numberEl.className = "single-trip-number";
   numberEl.textContent = formatTripNumber(index);
 
   //Блок с данными
   const dataEl = document.createElement("div");
-  dataEl.className = "single-trip__data";
+  dataEl.className = "single-trip-data";
 
   //Строка 1
   const firstRow = document.createElement("div");
-  firstRow.className = "data__string";
+  firstRow.className = "data-string";
 
   const dateEl = document.createElement("span");
-  dateEl.className = "data__date";
+  dateEl.className = "data-date";
   dateEl.textContent = cardDateNormalizer(trip.departureDate);
 
   const dot1 = document.createElement("span");
@@ -40,17 +40,17 @@ function createSingleTripCard(trip, index = 0) {
   dot1.textContent = "•";
 
   const transportEl = document.createElement("span");
-  transportEl.className = "data__transport";
+  transportEl.className = "data-transport";
   transportEl.textContent = transportNormalize(trip.transport);
 
   firstRow.append(dateEl, dot1, transportEl);
 
   //Строка 2
   const secondRow = document.createElement("div");
-  secondRow.className = "data__string";
+  secondRow.className = "data-string";
 
   const departureCityEl = document.createElement("span");
-  departureCityEl.className = "data__city-departure";
+  departureCityEl.className = "data-city-departure";
   departureCityEl.textContent = trip.departureCity;
 
   const arrowEl = document.createElement("span");
@@ -58,25 +58,25 @@ function createSingleTripCard(trip, index = 0) {
   arrowEl.textContent = "➜";
 
   const arrivalCityEl = document.createElement("span");
-  arrivalCityEl.className = "data__city-arrival";
+  arrivalCityEl.className = "data-city-arrival";
   arrivalCityEl.textContent = trip.arrivalCity;
 
   secondRow.append(departureCityEl, arrowEl, arrivalCityEl);
 
   //Строка 3
   const thirdRow = document.createElement("div");
-  thirdRow.className = "data__string";
+  thirdRow.className = "data-string";
   thirdRow.style.color = "#69776f";
 
   const departureTimeEl = document.createElement("span");
-  departureTimeEl.className = "data__time-departure";
+  departureTimeEl.className = "data-time-departure";
   departureTimeEl.textContent = timeNormalizer(trip.departureTime);
 
   const dashEl = document.createElement("span");
   dashEl.textContent = " — ";
 
   const arrivalTimeEl = document.createElement("span");
-  arrivalTimeEl.className = "data__time-arrival";
+  arrivalTimeEl.className = "data-time-arrival";
   arrivalTimeEl.textContent = timeNormalizer(trip.arrivalTime);
 
   const dot2 = document.createElement("span");
@@ -84,7 +84,7 @@ function createSingleTripCard(trip, index = 0) {
   dot2.textContent = "•";
 
   const durationEl = document.createElement("span");
-  durationEl.className = "data__duration";
+  durationEl.className = "data-duration";
   durationEl.textContent = duration(
     trip.departureDate,
     trip.departureTime,
