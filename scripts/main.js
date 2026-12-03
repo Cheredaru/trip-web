@@ -9,23 +9,27 @@ const tripListEl = document.querySelector(".current-trip-trips");
 const tripName = document.querySelector(".current-trip-title");
 const journeySelect = document.querySelector("#tripId");
 const tripsCount = document.querySelector(".current-trip-count");
+const tripDates = document.querySelector(".current-trip-dates");
+
+renderTripHeader(trips, tripName, journeySelect, tripsCount, tripDates);
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const rawData = Object.fromEntries(new FormData(form));
-  console.log(rawData);
   error_block.textContent = "";
+  const normalizedData = structuredClone(rawData);
+  normalizedData.departureCity = String(normalizedData.departureCity ?? "").trim();
+  normalizedData.arrivalCity = String(normalizedData.arrivalCity ?? "").trim();
   form.querySelectorAll(".form-error-border").forEach((el) => {
     el.classList.remove("form-error-border");
   });
 
-  if (!validateTripForm(REQUIRED_FIELDS, error_block, form, rawData)) {
+  if (!validateTripForm(REQUIRED_FIELDS, error_block, form, normalizedData)) {
     return;
   }
-
-  trips.push(rawData);
+  trips.push(normalizedData);
   renderTrips(trips, tripListEl);
-  renderTripHeader(trips, tripName, journeySelect, tripsCount);
+  renderTripHeader(trips, tripName, journeySelect, tripsCount, tripDates);
   form.reset();
 });
 

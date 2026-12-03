@@ -282,8 +282,10 @@ body {
 
 .current-trip-trips {
   margin: 0;
-  list-style: none;
   padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
 }
 
 .trip-single-trip {

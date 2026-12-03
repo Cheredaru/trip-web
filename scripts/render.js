@@ -4,6 +4,9 @@ import {
   duration,
   transportNormalize,
   formatTripNumber,
+  fullDateConstructor,
+  getDateParts,
+  helperNightsCount,
 } from "./formatters.js";
 
 function createSingleTripItem(trip, index = 0) {
@@ -105,13 +108,22 @@ export function renderTrips(tripsList, containerEl) {
 
   containerEl.replaceChildren();
   tripsList.forEach((trip, index) => {
+    if (index > 0) {
+      containerEl.append(
+        createTripDivider(
+          helperNightsCount(tripsList[index - 1], tripsList[index]),
+          trip.departureCity
+        )
+      );
+    }
     containerEl.append(createSingleTripItem(trip, index));
   });
 }
 
-export function renderTripHeader(trips, tripNameEl, journeySelectEl, tripsCountEl) {
+export function renderTripHeader(trips, tripNameEl, journeySelectEl, tripsCountEl, tripDateEl) {
   renderTripTitle(tripNameEl, journeySelectEl);
   renderTripCount(trips, tripsCountEl);
+  renderTripDates(trips, tripDateEl);
 }
 
 function renderTripCount(trips, tripsCountEl) {
@@ -127,5 +139,70 @@ function renderTripCount(trips, tripsCountEl) {
 
 function renderTripTitle(tripNameEl, journeySelectEl) {
   if (!tripNameEl || !journeySelectEl) return;
+  if (journeySelectEl.selectedIndex < 1) {
+    tripNameEl.textContent = "Путешествие";
+    return;
+  }
   tripNameEl.textContent = journeySelectEl.options[journeySelectEl.selectedIndex].textContent;
+}
+
+function renderTripDates(trips, tripDateEl) {
+  if (!tripDateEl) return;
+  const bounds = getTripDateBounds(trips);
+  const options = { day: "numeric", month: "long" };
+  if (!bounds) {
+    tripDateEl.textContent = "Даты поездки";
+    return;
+  }
+
+  const minDate = bounds.minDate;
+  const maxDate = bounds.maxDate;
+  const normalMinDate = getDateParts(minDate, options);
+  const normalMaxDate = getDateParts(maxDate, options);
+
+  if (normalMinDate.month === normalMaxDate.month && normalMinDate.day === normalMaxDate.day) {
+    tripDateEl.textContent = `${normalMinDate.day} ${normalMinDate.month}`;
+  } else if (normalMinDate.month === normalMaxDate.month) {
+    tripDateEl.textContent = `${normalMinDate.day}-${normalMaxDate.day} ${normalMinDate.month}`;
+  } else {
+    tripDateEl.textContent = `${normalMinDate.day} ${normalMinDate.month}-${normalMaxDate.day} ${normalMaxDate.month}`;
+  }
+}
+
+function getTripDateBounds(trips) {
+  if (!Array.isArray(trips) || trips.length === 0) {
+    return null;
+  }
+  let minDate = fullDateConstructor(trips[0].departureDate, trips[0].departureTime);
+  let maxDate = fullDateConstructor(trips[0].arrivalDate, trips[0].arrivalTime);
+
+  for (let i = 1; i < trips.length; i++) {
+    const departureDate = fullDateConstructor(trips[i].departureDate, trips[i].departureTime);
+    const arrivalDate = fullDateConstructor(trips[i].arrivalDate, trips[i].arrivalTime);
+    if (departureDate.getTime() < minDate.getTime()) {
+      minDate = departureDate;
+    }
+    if (arrivalDate.getTime() > maxDate.getTime()) {
+      maxDate = arrivalDate;
+    }
+  }
+  return { minDate, maxDate };
+}
+
+function createTripDivider(nights, dCity) {
+  const dividerEl = document.createElement("div");
+  dividerEl.style.borderLeft = "1px solid #B5C8B7";
+  dividerEl.style.minHeight = "25px";
+  dividerEl.style.marginLeft = "30px";
+  dividerEl.style.paddingLeft = "30px";
+  if (nights > 0) {
+    const dividerTextEl = document.createElement("span");
+    dividerTextEl.style.fontSize = "11px";
+    dividerTextEl.style.color = "#69776F";
+    dividerEl.append(dividerTextEl);
+    if (nights === 1) dividerTextEl.textContent = `1 ночь в ${dCity}`;
+    else if (nights > 1 && nights < 5) dividerTextEl.textContent = `${nights} ночи в ${dCity}`;
+    else dividerTextEl.textContent = `${nights} ночей в ${dCity}`;
+  }
+  return dividerEl;
 }
